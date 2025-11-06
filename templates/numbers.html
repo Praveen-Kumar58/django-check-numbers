@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Checker</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      margin: 0;
+      padding: 40px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 90%;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #66a6ff;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #f8f9fc;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    input[type="number"] {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+      width: 80%;
+      margin-top: 8px;
+    }
+
+    input[type="submit"] {
+      background-color: #66a6ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #5593e6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Number Checker</h1>
+    <div class="grid">
+
+      <div class="card">
+  <h2>Prime Number</h2>
+  <form action="{% url 'prime_check' %}" method="POST">
+    {% csrf_token %}
+    <label>Enter Number:</label><br>
+    <input type="number" name="n"><br>
+    <input type="submit" value="Check">
+  </form>
+
+  {% if res1 %}
+    <p><b>Result:</b> {{ res1 }}</p>
+  {% endif %}
+</div>
+
+
+      <div class="card">
+        <h2>Even / Odd</h2>
+        <form action="{% url 'even_odd' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res2 %}
+        <p><b>Result:</b>{{res2}}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Palindrome Number</h2>
+        <form action="{% url 'palindrome' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res3 %}
+        <p><b>Result:</b> {{ res3 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Harshad Number</h2>
+        <form action="{% url 'harshad_number' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res4 %}
+        <p><b>Result:</b> {{ res4 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Perfect Number</h2>
+        <form action="{% url 'perfect_number' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res5 %}
+        <p><b>Result:</b> {{ res5 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Strong Number</h2>
+        <form action="{% url 'strong_number' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res6 %}
+        <p><b>Result:</b> {{ res6 }}</p>
+        {% endif %}
+      </div>
+
+      
+      <div class="card">
+        <h2>Armstrong Number</h2>
+        <form action="{% url 'armstrong' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res7 %}
+        <p><b>Result:</b> {{ res7 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Disarium Number</h2>
+        <form action="{% url 'disarium' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res8 %}
+        <p><b>Result:</b> {{ res8 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Automorphic Number</h2>
+        <form action="{% url 'automorphic' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res9 %}
+        <p><b>Result:</b> {{ res9 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Emirp Number</h2>
+        <form action="{% url 'emirp' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res10 %}
+        <p><b>Result:</b> {{ res10 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Abundant Number</h2>
+        <form action="{% url 'abundant' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res11 %}
+        <p><b>Result:</b> {{ res11 }}</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Deficient Number</h2>
+        <form action="{% url 'deficient' %}" method="POST">
+          {% csrf_token %}
+          <label>Enter Number:</label><br>
+          <input type="number" name="n"><br>
+          <input type="submit" value="Check">
+        </form>
+        {% if res12 %}
+        <p><b>Result:</b> {{ res12 }}</p>
+        {% endif %}
+      </div>
+
+
+
+
+    </div>
+  </div>
+</body>
+</html>
